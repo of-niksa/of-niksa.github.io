@@ -40,6 +40,10 @@ const githubUrl = (file: string) =>
   "https://github.com/of-niksa/of-niksa.github.io/blob/main/templates/" +
   file.split("/").map(encodeURIComponent).join("/");
 
+const githubImageUrl = (file: string) =>
+  "https://github.com/of-niksa/of-niksa.github.io/blob/main/templates/images/" +
+  file.split("/").map(encodeURIComponent).join("/");
+
 const categoryName = (id: string) =>
   document.querySelector<HTMLElement>(`[data-category="${CSS.escape(id)}"]`)?.textContent?.trim() || id;
 
@@ -99,6 +103,7 @@ const openResource = (id: string) => {
     <p class="dialog-description">${escapeHtml(resource.description)}</p>
     <div class="migration-notice"><strong>Migration status: pending</strong><p>This is an index entry for an existing file. Its clinical content has not yet been converted into the new structured format or reviewed as part of this rebuild.</p></div>
     <div class="dialog-meta"><span>Original file</span><strong>${escapeHtml(resource.file)}</strong></div>
+    ${resource.image ? `<a class="reference-image-link" href="${githubImageUrl(resource.image)}" target="_blank" rel="noopener noreferrer"><img class="reference-image" src="https://raw.githubusercontent.com/of-niksa/of-niksa.github.io/main/templates/images/${resource.image.split("/").map(encodeURIComponent).join("/")}" alt="${escapeHtml(resource.title)} reference chart" loading="lazy" /><span>Open full-size reference image ↗</span></a>` : ""}
     <div class="dialog-actions">
       <a class="primary-action" href="${githubUrl(resource.file)}" target="_blank" rel="noopener noreferrer">Open original note <span>↗</span></a>
       <button class="secondary-action" data-dialog-favorite="${escapeHtml(resource.id)}">${favorites.includes(resource.id) ? "★ Saved to favorites" : "☆ Save to favorites"}</button>
