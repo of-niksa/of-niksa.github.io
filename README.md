@@ -1,16 +1,32 @@
-# Ophthalmology Handbook — v2 foundation
+# Ophthalmology Handbook
 
-A clean, static clinical reference application for GitHub Pages.
+## Add or update content
+The templates/ folder is the content database. Create a specialty folder, then a topic folder inside it. Example:
 
-## Structure
-- `index.html`, `app.css`, `app.js`: independent application (does not use the legacy site's JavaScript or CSS).
-- `templates/`: preserved source notes and images from the original handbook.
-- `.github/workflows/deploy.yml`: publishes the new application and preserved source assets.
+    templates/Cornea/Herpetic keratitis/
+      mkb-10.txt
+      diagnosis.txt
+      clinical-notes.txt
+      workup.txt
+      treatment.txt
+      follow-up.txt
+      templates.txt
+      images/slit-lamp-example.jpg
 
-## Adding content
-The specialty/topic tree is defined at the top of `app.js` in the `specialties` array. Add a topic object with a unique `id`, display `name`, short `description`, and optional `files` and `images` arrays. Text files belong in `templates/`; images belong in `templates/images/`. The app loads source text as text (not HTML), so imported notes are safely displayed without changing their contents.
+Supported file names are exact and case-sensitive:
+- mkb-10.txt: diagnosis panel below the topic title, with copy icon
+- diagnosis.txt: Diagnosis tab
+- clinical-notes.txt: Clinical notes tab
+- workup.txt: Workup tab
+- treatment.txt: Treatment tab
+- follow-up.txt: Follow-up tab
+- templates.txt: Templates tab
+- images/*: right-side image panel
+- description.txt: optional topic description for search
 
-Workup, Treatment and Follow-up panels are deliberately separate placeholders in this first foundation. Populate them with structured, clinically reviewed content in later iterations rather than automatically presenting old mixed notes as validated protocols.
+Only non-empty text files and existing images are displayed. Topics can be created simply by adding a new folder. No JavaScript changes are needed.
+
+During deployment, scripts/generate_content_index.py scans the folder tree and generates content-index.json. The browser loads this generated index and fetches only the selected topic files. Commit changes to main; GitHub Actions automatically rebuilds and deploys the site.
 
 ## Security
-The existing SHA-256 password gate is retained for continuity. Because this is a static GitHub Pages site, the password check is client-side and is not real access control. Do not store patient-identifiable information or confidential clinical records here.
+The SHA-256 password gate is client-side convenience only. The repository and content are public. Never store patient-identifiable information or confidential clinical records here.
