@@ -83,17 +83,8 @@ export const resources: Resource[] = [
     type: "Legacy reference",
     description: "Existing IOP correction reference. Method and source review are pending.",
     file: "IOP Korekcija.txt",
-    tags: ["tonometry", "pachymetry", "corneal thickness", "pressure"]
-  },
-  {
-    id: "iop-correction-image",
-    title: "IOP correction — reference chart",
-    category: "diagnostics",
-    type: "Legacy reference",
-    description: "Existing IOP correction chart image. Method and source review are pending.",
-    file: "IOP Korekcija.txt",
     image: "IOP Korekcija.png",
-    tags: ["tonometry", "pachymetry", "corneal thickness", "pressure", "chart"]
+    tags: ["tonometry", "pachymetry", "corneal thickness", "pressure"]
   },
   {
     id: "corneal-foreign-body",
