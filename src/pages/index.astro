@@ -1,0 +1,161 @@
+---
+import "../styles/global.css";
+import { categories, resources } from "../data/resources";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f7f9" />
+    <meta name="description" content="A personal, workflow-first ophthalmology reference workspace." />
+    <title>Ophthalmology Pocketbook</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="/" aria-label="Ophthalmology Pocketbook home">
+          <span class="brand-mark">O</span>
+          <span class="brand-copy">
+            <strong>Ophthalmology</strong>
+            <small>POCKETBOOK</small>
+          </span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="#overview" data-view="overview"><span class="nav-icon">⌂</span> Overview</a>
+          <a class="nav-link" href="#all-resources" data-view="all"><span class="nav-icon">▤</span> All resources <span class="nav-count">{resources.length}</span></a>
+          <a class="nav-link" href="#favorites" data-view="favorites"><span class="nav-icon">☆</span> Favorites</a>
+          <a class="nav-link" href="#recent" data-view="recent"><span class="nav-icon">◷</span> Recently viewed</a>
+        </nav>
+
+        <div class="sidebar-label specialty-label">SPECIALTIES</div>
+        <nav class="specialty-nav" aria-label="Specialties">
+          {categories.map((category) => (
+            <a class="nav-link specialty-link" href={`#category-${category.id}`} data-category={category.id}>
+              <span class="specialty-dot">{category.icon}</span>{category.label}
+            </a>
+          ))}
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-note">
+            <span class="note-icon">i</span>
+            <div><strong>Personal reference</strong><small>Verify protocols against current guidance and local practice.</small></div>
+          </div>
+          <div class="profile-row">
+            <div class="avatar">ND</div>
+            <div class="profile-copy"><strong>My pocketbook</strong><small>Personal workspace</small></div>
+            <span class="profile-menu">•••</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-area" id="overview">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+          <div class="breadcrumbs"><span>Workspace</span><span class="crumb-sep">/</span><strong id="breadcrumb-current">Overview</strong></div>
+          <div class="topbar-actions">
+            <button class="search-trigger" id="search-trigger" aria-label="Search resources">
+              <span>⌕</span><span class="search-trigger-text">Search anything...</span><kbd>Ctrl K</kbd>
+            </button>
+            <button class="icon-button" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="welcome-row">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR CLINICAL WORKSPACE</div>
+              <h1>Good day. <span class="heading-muted">Let's get to work.</span></h1>
+              <p class="welcome-subtitle">The information you need, organized around the way you work.</p>
+            </div>
+            <div class="date-card"><span class="date-icon">▦</span><div><small>TODAY</small><strong id="today-date">—</strong></div></div>
+          </section>
+
+          <section class="search-hero" aria-label="Quick search">
+            <div class="search-hero-icon">⌕</div>
+            <div class="search-hero-copy"><strong>What are you looking for?</strong><span>Search diagnoses, symptoms, medications, procedures and notes.</span></div>
+            <button class="search-hero-button" id="hero-search">Search pocketbook <span>→</span></button>
+          </section>
+
+          <section class="section-block">
+            <div class="section-heading">
+              <div><div class="section-kicker">QUICK ACCESS</div><h2>Clinical shortcuts</h2></div>
+              <span class="section-caption">Designed for fast access during clinic</span>
+            </div>
+            <div class="shortcut-grid">
+              <button class="shortcut-card emergency-shortcut" data-shortcut="emergency">
+                <span class="shortcut-icon">!</span><span class="shortcut-copy"><strong>Emergency</strong><small>Urgent presentations</small></span><span class="shortcut-arrow">↗</span>
+              </button>
+              <button class="shortcut-card" data-shortcut="cornea">
+                <span class="shortcut-icon cornea-icon">◉</span><span class="shortcut-copy"><strong>Cornea & surface</strong><small>Common anterior segment</small></span><span class="shortcut-arrow">↗</span>
+              </button>
+              <button class="shortcut-card" data-shortcut="diagnostics">
+                <span class="shortcut-icon diagnostics-icon">⌕</span><span class="shortcut-copy"><strong>Diagnostics</strong><small>Measurements & interpretation</small></span><span class="shortcut-arrow">↗</span>
+              </button>
+              <button class="shortcut-card" data-shortcut="procedures">
+                <span class="shortcut-icon procedures-icon">✳</span><span class="shortcut-copy"><strong>Procedures</strong><small>Practical step-by-step guides</small></span><span class="shortcut-arrow">↗</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="section-block" id="all-resources">
+            <div class="section-heading resource-heading">
+              <div><div class="section-kicker">YOUR LIBRARY</div><h2 id="resource-heading">Existing resources</h2><p class="section-description">Your original notes are preserved. They will be migrated into consistent, searchable clinical pages in the next stage.</p></div>
+              <div class="resource-actions">
+                <button class="filter-button active" data-filter="all">All <span>{resources.length}</span></button>
+                <button class="filter-button" data-filter="favorites">★ Saved</button>
+              </div>
+            </div>
+            <div class="resource-grid" id="resource-grid" aria-live="polite"></div>
+            <div class="empty-state" id="empty-state" hidden>
+              <span class="empty-icon">⌕</span><strong>No matching resources</strong><p>Try another search term or clear the current filter.</p>
+              <button class="text-button" id="clear-filters">Clear filters</button>
+            </div>
+          </section>
+
+          <section class="section-block lower-grid">
+            <div class="panel recent-panel">
+              <div class="panel-heading"><div><div class="section-kicker">YOUR ACTIVITY</div><h2>Recently viewed</h2></div><span class="panel-heading-icon">◷</span></div>
+              <div id="recent-list" class="compact-list"><div class="list-placeholder">Pages you open will appear here.</div></div>
+            </div>
+            <div class="panel workflow-panel">
+              <div class="panel-heading"><div><div class="section-kicker">COMING NEXT</div><h2>Clinical workflows</h2></div><span class="panel-heading-icon">↗</span></div>
+              <p class="workflow-intro">The next build will add concise, step-by-step workflows for common presentations.</p>
+              <div class="workflow-item"><span class="workflow-number">01</span><span><strong>Red eye assessment</strong><small>History → examination → red flags → plan</small></span><span class="workflow-status">Planned</span></div>
+              <div class="workflow-item"><span class="workflow-number">02</span><span><strong>Sudden visual loss</strong><small>Rapid triage and localization</small></span><span class="workflow-status">Planned</span></div>
+              <div class="workflow-item"><span class="workflow-number">03</span><span><strong>Elevated IOP</strong><small>Confirm, assess risk and act</small></span><span class="workflow-status">Planned</span></div>
+            </div>
+          </section>
+
+          <footer class="footer">
+            <span>OPHTHALMOLOGY POCKETBOOK <span class="footer-dot">•</span> VERSION 1.0</span>
+            <span>Educational reference only · Verify clinical decisions independently</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <div class="search-overlay" id="search-overlay" hidden>
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search pocketbook">
+        <div class="search-dialog-input"><span>⌕</span><input id="global-search" type="search" placeholder="Search diagnoses, symptoms, drugs..." autocomplete="off" /><kbd>ESC</kbd></div>
+        <div class="search-hint">SEARCH YOUR POCKETBOOK <span>Results update as you type</span></div>
+        <div id="search-results" class="search-results"><div class="search-placeholder">Start typing to search your notes.</div></div>
+        <div class="search-dialog-footer"><span><kbd>↵</kbd> Open selected result</span><span><kbd>ESC</kbd> Close</span></div>
+      </div>
+    </div>
+
+    <dialog class="resource-dialog" id="resource-dialog">
+      <button class="dialog-close" id="dialog-close" aria-label="Close">×</button>
+      <div id="dialog-content"></div>
+    </dialog>
+
+    <script type="application/json" id="resource-data" set:html={JSON.stringify(resources).replace(/</g, "\\u003c")}></script>
+    <script>
+      import "../scripts/dashboard";
+    </script>
+  </body>
+</html>
