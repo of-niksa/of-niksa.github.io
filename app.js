@@ -131,8 +131,9 @@ function openTopic(topic,specialty){
   document.getElementById("topicSpecialtyLabel").textContent=specialty.toUpperCase();
   document.getElementById("topicTitle").textContent=topic.name;
   openSpecialtyName=specialty;
-  document.getElementById("copyAllButton").hidden=!(topic.files&&topic.files.length);
-  document.querySelectorAll("#panelTabs button").forEach(b=>b.classList.toggle("active",b.dataset.panel==="notes"));
+  buildTopicPanels(topic);
+  renderImagePanel(topic);
+  document.querySelectorAll("#panelTabs button").forEach(b=>b.classList.toggle("active",b.dataset.panel===currentPanel));
   renderNavigation(topicSearch.value);
   renderPanel();
 }
@@ -149,33 +150,33 @@ async function getSource(file){
 }
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function emptyPanel(title,description){panelContent.innerHTML='<div class="empty-panel"><div class="empty-symbol">＋</div><h2>'+title+'</h2><p>'+description+'</p></div>';}
+function topicSections(topic){
+ const out={notes:[...(topic.notes||[])],workup:[...(topic.workup||[])],treatment:[...(topic.treatment||[])],followup:[...(topic.followup||[])],templates:[...(topic.templates||[])]};
+ (topic.files||[]).forEach(file=>{
+  if(/^workup\s*[-–:]/i.test(file))out.workup.push(file);
+  else if(/^(treatment|therapy|management)\s*[-–:]/i.test(file))out.treatment.push(file);
+  else if(/^(follow.?up|review)\s*[-–:]/i.test(file))out.followup.push(file);
+  else out.notes.push(file);
+ }); return out;
+}
+function buildTopicPanels(topic){
+ const sections=topicSections(topic),defs=[['notes','Clinical notes'],['workup','Workup'],['treatment','Treatment'],['followup','Follow-up'],['templates','Templates']];
+ const tabs=document.getElementById('panelTabs');tabs.innerHTML='';
+ defs.filter(([key])=>sections[key].length).forEach(([key,label])=>{const b=document.createElement('button');b.dataset.panel=key;b.textContent=label;tabs.appendChild(b);});
+ if(!sections[currentPanel]?.length)currentPanel=defs.find(([key])=>sections[key].length)?.[0]||'';
+ tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.panel===currentPanel));
+}
+function renderImagePanel(topic){
+ const aside=document.getElementById('imagePanel'),images=topic.images||[];aside.innerHTML='';aside.hidden=!images.length;if(!images.length)return;
+ const h=document.createElement('h2');h.textContent='Key images';aside.appendChild(h);
+ images.forEach(name=>{const figure=document.createElement('figure');figure.className='key-image';const img=document.createElement('img');img.src='templates/images/'+encodeURIComponent(name);img.alt=name;const cap=document.createElement('figcaption');cap.textContent=name.replace(/\.[^.]+$/,'');figure.append(img,cap);aside.appendChild(figure);});
+}
 async function renderPanel(){
-  if(!currentTopic)return;
-  const topic=currentTopic;
-  if(currentPanel==="notes"){
-    if(!topic.files?.length){emptyPanel("No clinical notes yet","This topic is structured and ready. We will add concise, practical notes here as we build the handbook.");return;}
-    panelContent.innerHTML='<div class="panel-card"><h2>Saved clinical notes</h2><p>Imported from your previous handbook. The original text is preserved.</p><div id="sourceNotes"></div></div>';
-    const host=document.getElementById("sourceNotes");
-    for(const file of topic.files){try{const content=await getSource(file);const card=document.createElement("div");card.className="panel-card";card.style.boxShadow="none";card.style.padding="18px 0 0";card.style.border="0";card.innerHTML='<div class="template-row" style="margin:0 0 14px"><strong>'+escapeHtml(file.replace(".txt",""))+'</strong><button class="copy-button">Copy note</button></div><pre class="source-note"></pre>';card.querySelector("pre").textContent=content;card.querySelector("button").addEventListener("click",()=>copyText(content,card.querySelector("button")));host.appendChild(card);}catch(err){host.textContent=err.message;}}
-  }else if(currentPanel==="workup"||currentPanel==="treatment"||currentPanel==="followup"){
-    const names={workup:"Patient workup",treatment:"Treatment plan",followup:"Follow-up & safety-netting"};
-    emptyPanel(names[currentPanel],"This panel is intentionally separate so we can build a structured, clinically reviewed workflow for this topic. No unverified recommendations have been added.");
-  }else if(currentPanel==="media"){
-    const images=topic.images||[];
-    const files=topic.files||[];
-    panelContent.innerHTML='<div class="panel-card"><h2>Images & templates</h2><p>Reference images and copy-ready source notes associated with this topic.</p><div id="mediaGrid" class="media-grid"></div><div id="templateList"></div></div>';
-    const grid=document.getElementById("mediaGrid");
-    if(images.length){images.forEach(name=>{const item=document.createElement("div");item.className="media-item";const img=document.createElement("img");img.src="templates/images/"+encodeURIComponent(name);img.alt=name;item.appendChild(img);const caption=document.createElement("p");caption.textContent=name;item.appendChild(caption);grid.appendChild(item);});}
-    else grid.innerHTML='<div class="empty-panel" style="grid-column:1/-1"><h2>No images attached yet</h2><p>Images added to this topic will appear here.</p></div>';
-    const list=document.getElementById("templateList");
-    for(const file of files){try{const content=await getSource(file);const row=document.createElement("div");row.className="template-row";row.innerHTML='<strong></strong><button class="copy-button">Copy template</button>';row.querySelector("strong").textContent=file.replace(".txt","");row.querySelector("button").addEventListener("click",()=>copyText(content,row.querySelector("button")));list.appendChild(row);}catch{}}
-  }
+ if(!currentTopic)return;const sections=topicSections(currentTopic),files=sections[currentPanel]||[];panelContent.innerHTML='';if(!files.length)return;
+ const labels={notes:'Clinical notes',workup:'Workup',treatment:'Treatment',followup:'Follow-up',templates:'Templates'};
+ const card=document.createElement('div');card.className='panel-card';const heading=document.createElement('h2');heading.textContent=labels[currentPanel]||currentPanel;const host=document.createElement('div');card.append(heading,host);panelContent.appendChild(card);
+ for(const file of files){try{const content=await getSource(file);const section=document.createElement('section');section.className='source-section';const title=document.createElement('h3');title.textContent=file.replace(/\.txt$/i,'');const pre=document.createElement('pre');pre.className='source-note';pre.textContent=content;section.append(title,pre);host.appendChild(section);}catch(err){const p=document.createElement('p');p.textContent='Could not load '+file+': '+err.message;host.appendChild(p);}}
 }
-async function copyText(text,button){
-  try{await navigator.clipboard.writeText(text);const old=button.textContent;button.textContent="Copied";setTimeout(()=>button.textContent=old,1200);}
-  catch{button.textContent="Copy unavailable";}
-}
-document.getElementById("copyAllButton").addEventListener("click",async()=>{if(!currentTopic?.files)return;const all=(await Promise.all(currentTopic.files.map(getSource))).join("\n\n--------------------\n\n");copyText(all,document.getElementById("copyAllButton").querySelector("span"));});
 document.getElementById("mobileMenu").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("mobile-open"));
 let lockTimer;function resetLock(){clearTimeout(lockTimer);lockTimer=setTimeout(()=>location.reload(),15*60*1000);}
 ["pointerdown","keydown","touchstart"].forEach(ev=>document.addEventListener(ev,()=>{if(!appShell.hidden)resetLock();},{passive:true}));
