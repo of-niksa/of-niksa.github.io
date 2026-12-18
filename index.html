@@ -32,7 +32,6 @@
       </div>
       <div class="nav-caption">SPECIALTIES</div>
       <nav id="specialtyNav" class="specialty-nav" aria-label="Specialties"></nav>
-      <div class="sidebar-footer"><span class="status-dot"></span> Personal reference <span class="version">v2 · early build</span></div>
     </aside>
 
     <main class="main-area">
@@ -53,16 +52,12 @@
       <section id="topicView" class="topic-view" hidden>
         <div class="topic-heading">
           <div><div class="topic-kicker" id="topicSpecialtyLabel">SPECIALTY</div><h1 id="topicTitle">Topic title</h1></div>
-          <button id="copyAllButton" class="copy-all-button" hidden>⧉ <span>Copy source note</span></button>
         </div>
-        <nav id="panelTabs" class="panel-tabs" aria-label="Topic sections">
-          <button data-panel="notes" class="active">Clinical notes</button>
-          <button data-panel="workup">Workup</button>
-          <button data-panel="treatment">Treatment</button>
-          <button data-panel="followup">Follow-up</button>
-          <button data-panel="media">Images & templates</button>
-        </nav>
-        <div id="panelContent" class="panel-content"></div>
+        <nav id="panelTabs" class="panel-tabs" aria-label="Topic sections"></nav>
+        <div class="topic-layout">
+          <div id="panelContent" class="panel-content"></div>
+          <aside id="imagePanel" class="image-panel" hidden></aside>
+        </div>
       </section>
     </main>
   </div>
