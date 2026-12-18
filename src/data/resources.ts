@@ -5,6 +5,7 @@ export type Resource = {
   type: string;
   description: string;
   file: string;
+  image?: string;
   tags: string[];
 };
 
@@ -20,6 +21,16 @@ export const categories = [
 ] as const;
 
 export const resources: Resource[] = [
+  {
+    id: "cataract-grading",
+    title: "Cataract grading systems",
+    category: "diagnostics",
+    type: "Legacy reference",
+    description: "Existing cataract grading image reference. Source and clinical context review are pending.",
+    file: "Cataract Grading systems.txt",
+    image: "Cataract Grading systems.png",
+    tags: ["cataract", "lens opacity", "LOCS", "grading"]
+  },
   {
     id: "amd",
     title: "Age-related macular degeneration",
@@ -73,6 +84,16 @@ export const resources: Resource[] = [
     description: "Existing IOP correction reference. Method and source review are pending.",
     file: "IOP Korekcija.txt",
     tags: ["tonometry", "pachymetry", "corneal thickness", "pressure"]
+  },
+  {
+    id: "iop-correction-image",
+    title: "IOP correction — reference chart",
+    category: "diagnostics",
+    type: "Legacy reference",
+    description: "Existing IOP correction chart image. Method and source review are pending.",
+    file: "IOP Korekcija.txt",
+    image: "IOP Korekcija.png",
+    tags: ["tonometry", "pachymetry", "corneal thickness", "pressure", "chart"]
   },
   {
     id: "corneal-foreign-body",
