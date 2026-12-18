@@ -53,7 +53,7 @@ export const resources: Resource[] = [
     category: "emergency",
     type: "Legacy note",
     description: "Existing subconjunctival haemorrhage note. Content migration and clinical review are pending.",
-    file: "H11.3 - Haemorrhaegia conjunctivae.txt",
+    file: "H11.3 - Haemorrhagia conjunctivae.txt",
     tags: ["red eye", "haemorrhage", "conjunctiva"]
   },
   {
