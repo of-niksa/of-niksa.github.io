@@ -37,7 +37,14 @@ jobs:
                   for path in topic["files"].values():
                       if not (Path("dist") / path).is_file():
                           missing.append(path)
-                  for image in topic["images"]:
+                  for panel_name in ("left", "right"):
+                      for path in topic.get(panel_name, {}).get("files", {}).values():
+                          if not (Path("dist") / path).is_file():
+                              missing.append(path)
+                  for image in topic.get("right", {}).get("images", []):
+                      if not (Path("dist") / image["path"]).is_file():
+                          missing.append(image["path"])
+                  for image in topic.get("largeImages", []):
                       if not (Path("dist") / image["path"]).is_file():
                           missing.append(image["path"])
           if missing:
