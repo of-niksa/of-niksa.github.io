@@ -85,6 +85,7 @@ const topicView=document.getElementById("topicView");
 const panelContent=document.getElementById("panelContent");
 let currentTopic=null;
 let currentPanel="notes";
+let openSpecialtyName=null;
 let sourceCache={};
 
 loginForm.addEventListener("submit",async e=>{
@@ -97,14 +98,23 @@ loginForm.addEventListener("submit",async e=>{
 
 function renderNavigation(filter=""){
   specialtyNav.innerHTML="";
-  specialties.forEach((specialty,index)=>{
-    const matches=specialty.topics.filter(t=>(specialty.name+" "+t.name+" "+(t.description||"")).toLowerCase().includes(filter.toLowerCase()));
-    if(!matches.length)return;
+  const visible=specialties.map(specialty=>({
+    specialty,
+    matches:specialty.topics.filter(t=>(specialty.name+" "+t.name+" "+(t.description||"")).toLowerCase().includes(filter.toLowerCase()))
+  })).filter(item=>item.matches.length);
+  if(filter && !visible.some(item=>item.specialty.name===openSpecialtyName)){
+    openSpecialtyName=visible[0]?.specialty.name||null;
+  }
+  visible.forEach(({specialty,matches})=>{
     const group=document.createElement("section");group.className="specialty-group";
     const toggle=document.createElement("button");toggle.className="specialty-toggle";toggle.innerHTML="<span></span><span class='chevron'>›</span>";toggle.querySelector("span").textContent=specialty.name;
-    const links=document.createElement("div");links.className="topic-links";links.hidden=!(filter||index===0||specialty.topics.some(t=>t.id===currentTopic?.id));
-    toggle.classList.toggle("open",!links.hidden);
-    toggle.addEventListener("click",()=>{links.hidden=!links.hidden;toggle.classList.toggle("open",!links.hidden);});
+    const isOpen=openSpecialtyName===specialty.name;
+    const links=document.createElement("div");links.className="topic-links";links.hidden=!isOpen;
+    toggle.classList.toggle("open",isOpen);
+    toggle.addEventListener("click",()=>{
+      openSpecialtyName=isOpen?null:specialty.name;
+      renderNavigation(topicSearch.value);
+    });
     matches.forEach(topic=>{
       const b=document.createElement("button");b.className="topic-link";b.textContent=topic.name;b.classList.toggle("active",currentTopic?.id===topic.id);
       b.addEventListener("click",()=>{openTopic(topic,specialty.name);if(innerWidth<=680)document.getElementById("sidebar").classList.remove("mobile-open");});
@@ -118,10 +128,9 @@ topicSearch.addEventListener("input",()=>renderNavigation(topicSearch.value));
 function openTopic(topic,specialty){
   currentTopic=topic;currentPanel="notes";
   welcomeView.hidden=true;topicView.hidden=false;
-  document.getElementById("crumbSpecialty").textContent=specialty;
   document.getElementById("topicSpecialtyLabel").textContent=specialty.toUpperCase();
   document.getElementById("topicTitle").textContent=topic.name;
-  document.getElementById("topicDescription").textContent=topic.description||"Clinical reference topic.";
+  openSpecialtyName=specialty;
   document.getElementById("copyAllButton").hidden=!(topic.files&&topic.files.length);
   document.querySelectorAll("#panelTabs button").forEach(b=>b.classList.toggle("active",b.dataset.panel==="notes"));
   renderNavigation(topicSearch.value);
