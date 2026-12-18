@@ -40,5 +40,5 @@ if ROOT.exists():
         specialties.append({"name": specialty_dir.name, "topics": topics})
 
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-OUTPUT.write_text(json.dumps({"specialties": specialties}, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+OUTPUT.write_text(json.dumps({"specialties": specialties}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(f"Indexed {sum(len(s['topics']) for s in specialties)} topics across {len(specialties)} specialties.")
