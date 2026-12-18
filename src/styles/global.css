@@ -192,6 +192,10 @@ h1 { margin: 10px 0 7px; font: 800 clamp(23px, 2.2vw, 29px) Manrope, sans-serif;
 .primary-action, .secondary-action { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 36px; padding: 0 12px; border: 1px solid transparent; border-radius: 7px; font-size: 9px; font-weight: 700; transition: .18s; }
 .primary-action { color: white; background: var(--teal); }
 .secondary-action { border-color: #e4ebed; color: #6f818b; background: white; }
+
+.reference-image-link { display: block; margin-top: 14px; padding: 9px; border: 1px solid #e8eef0; border-radius: 8px; color: #7b9099; background: #fafcfc; font-size: 8px; text-align: center; }
+.reference-image { display: block; max-width: 100%; max-height: 250px; margin: 0 auto 7px; object-fit: contain; border-radius: 5px; }
+.dark-mode .reference-image-link { border-color: var(--line); background: #20323d; color: #a9b9c0; }
 .dialog-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 16px; }
 .dialog-tags span { padding: 5px 7px; border-radius: 5px; color: #7f9199; background: #f2f6f7; font-size: 8px; }
 body.search-open { overflow: hidden; }
