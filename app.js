@@ -1,4 +1,4 @@
-const PASSWORD_HASH="5b05b73fc9f9ed6413a5d8d94a4416eb099bc914f09651190a612ee4d168e5";
+const PASSWORD_HASH="5b05b73fc9f9ed6413a5d8d94d4a4416eb099bc914f09651190a612ee4d168e5";
 const $=id=>document.getElementById(id);
 const loginScreen=$("loginScreen"),appShell=$("appShell"),loginForm=$("loginForm"),passwordInput=$("passwordInput"),loginError=$("loginError"),specialtyNav=$("specialtyNav"),topicSearch=$("topicSearch"),welcomeView=$("welcomeView"),topicView=$("topicView"),mkbPanel=$("mkbPanel");
 let contentIndex={specialties:[]},currentTopic=null,openSpecialtyName=null;
