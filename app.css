@@ -126,3 +126,14 @@
 .large-image-stage img{display:block;max-width:none;max-height:none;object-fit:fill;flex:none}
 .large-image-selector{flex:0 0 auto}
 @media(max-width:680px){.large-image-view{height:auto;min-height:0}.large-image-stage{height:68vh;min-height:420px}.large-image-stage img{max-width:none;max-height:none}}
+
+
+/* Panel-level copy control */
+.content-panel-header{display:flex;align-items:stretch;min-width:0;background:#fbfcfe;border-bottom:1px solid var(--line)}
+.content-panel-header .content-tabs{flex:1;min-width:0;border-bottom:0}
+.panel-copy-button{width:36px;height:36px;flex:none;align-self:center;margin:0 10px 0 6px;display:grid;place-items:center;border:1px solid #d8e3f5;border-radius:8px;background:#fff;color:#315da9;padding:8px}
+.panel-copy-button:hover:not(:disabled){background:#edf3ff;border-color:#c4d7f3}
+.panel-copy-button:disabled{opacity:.4;cursor:default}
+.panel-copy-button[hidden]{display:none!important}
+.panel-copy-button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.panel-copy-button.copied{background:#eaf8f2;border-color:#b8e4d0;color:#18845a;opacity:1}
