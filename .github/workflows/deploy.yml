@@ -24,6 +24,26 @@ jobs:
           cp index.html app.js app.css dist/
           cp -R templates dist/
           python3 scripts/generate_content_index.py dist/templates dist/content-index.json
+          node --check app.js
+          python3 -m py_compile scripts/generate_content_index.py
+          python3 -m json.tool dist/content-index.json > /dev/null
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("dist/content-index.json").read_text(encoding="utf-8"))
+          missing = []
+          for specialty in data["specialties"]:
+              for topic in specialty["topics"]:
+                  for path in topic["files"].values():
+                      if not (Path("dist") / path).is_file():
+                          missing.append(path)
+                  for image in topic["images"]:
+                      if not (Path("dist") / image["path"]).is_file():
+                          missing.append(image["path"])
+          if missing:
+              raise SystemExit("Missing indexed content: " + ", ".join(missing))
+          print("Validated all indexed content paths.")
+          PY
           touch dist/.nojekyll
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
