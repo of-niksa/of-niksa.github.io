@@ -62,6 +62,7 @@ const getVisibleResources = () => {
   let visible = resources;
   if (activeCategory !== "all") visible = visible.filter((item) => item.category === activeCategory);
   if (activeView === "favorites") visible = visible.filter((item) => favorites.includes(item.id));
+  if (activeView === "recent") visible = visible.filter((item) => recent.includes(item.id)).sort((a, b) => recent.indexOf(a.id) - recent.indexOf(b.id));
   return visible;
 };
 
@@ -117,8 +118,8 @@ const toggleFavorite = (id: string) => {
 const updateHeading = () => {
   const heading = document.querySelector<HTMLElement>("#resource-heading");
   const crumb = document.querySelector<HTMLElement>("#breadcrumb-current");
-  if (heading) heading.textContent = activeView === "favorites" ? "Your favorites" : activeCategory !== "all" ? categoryName(activeCategory) : "Existing resources";
-  if (crumb) crumb.textContent = activeView === "favorites" ? "Favorites" : activeCategory !== "all" ? categoryName(activeCategory) : activeView === "all" ? "All resources" : "Overview";
+  if (heading) heading.textContent = activeView === "favorites" ? "Your favorites" : activeView === "recent" ? "Recently viewed" : activeCategory !== "all" ? categoryName(activeCategory) : "Existing resources";
+  if (crumb) crumb.textContent = activeView === "favorites" ? "Favorites" : activeView === "recent" ? "Recently viewed" : activeCategory !== "all" ? categoryName(activeCategory) : activeView === "all" ? "All resources" : "Overview";
 };
 
 const applyView = (view: string) => {
@@ -180,7 +181,10 @@ document.addEventListener("keydown", (event) => {
       selectedSearchIndex = (selectedSearchIndex + (event.key === "ArrowDown" ? 1 : -1) + currentSearchResults.length) % currentSearchResults.length;
       document.querySelectorAll(".search-result").forEach((node, index) => node.classList.toggle("selected", index === selectedSearchIndex));
     }
-    if (event.key === "Enter") openResource(currentSearchResults[selectedSearchIndex].id);
+    if (event.key === "Enter") {
+      openResource(currentSearchResults[selectedSearchIndex].id);
+      closeSearch();
+    }
   }
 });
 
